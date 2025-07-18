@@ -5,11 +5,7 @@
 #include <array>
 #include <atomic>
 
-#ifdef HAVE_ESSENTIA
-#include "VTR/EssentiaFeatureExtractor.h"
-#endif
-
-#include "VTR/FeatureExtractor.h"
+#include "VTR/FeatureExtractorBase.h"
 
 class SpectrumAnalyzer
 {
@@ -26,9 +22,9 @@ public:
     // VTR3 Feature extraction methods
     std::vector<float> extractFeatures(const std::vector<float>& audioData, double sampleRate);
     std::vector<float> extractMFCC(const std::vector<float>& powerSpectrum, double sampleRate);
-    float extractSpectralCentroid(const std::vector<float>& powerSpectrum, double sampleRate);
-    float extractSpectralBandwidth(const std::vector<float>& powerSpectrum, double sampleRate);
-    float extractSpectralRolloff(const std::vector<float>& powerSpectrum, double sampleRate);
+    float extractSpectralCentroid(const std::vector<float>& spectrum, double sampleRate);
+    float extractSpectralBandwidth(const std::vector<float>& spectrum, double sampleRate);
+    float extractSpectralRolloff(const std::vector<float>& spectrum, double sampleRate);
     float extractRMSEnergy(const std::vector<float>& audioData);
     std::vector<float> computeMelFilterbank(const std::vector<float>& powerSpectrum, double sampleRate);
     std::vector<float> computeDCT(const std::vector<float>& melEnergies);
@@ -38,6 +34,12 @@ public:
     bool hasNewFeatures() const;
     void enableFeatureExtraction(bool enable);
     void setFeatureUpdateRate(float rateHz);
+    
+    // Feature extraction availability check
+    bool isFeatureExtractionAvailable() const;
+    
+    // Feature validation
+    static bool areValidFeatures(const std::vector<float>& features);
     
     // Public access to sample rate for frequency calculations
     double getSampleRate() const { return sampleRate; }
@@ -55,17 +57,6 @@ public:
     static constexpr double FMIN = 0.0;          // librosa default
     static constexpr double FMAX = 22050.0;      // librosa default (sr/2)
     
-    // Feature extraction backend selection
-    enum class FeatureExtractionBackend
-    {
-        JUCE_BASED,
-        ESSENTIA_BASED,
-        LIBXTRACT_BASED,
-        PYTHON_LIBROSA
-    };
-    
-    void setFeatureExtractionBackend(FeatureExtractionBackend backend);
-    FeatureExtractionBackend getFeatureExtractionBackend() const { return currentBackend; }
     
 private:
     void performFFT(const juce::AudioBuffer<float>& buffer, std::vector<float>& spectrumData);
@@ -76,6 +67,7 @@ private:
     float melScale(float frequency);
     float invMelScale(float mel);
     std::vector<float> computePowerSpectrum(const std::vector<float>& audioData);
+    std::vector<float> computeMagnitudeSpectrum(const std::vector<float>& audioData);
     void extractAndStoreFeatures();
     
     // FFT processing
@@ -109,16 +101,9 @@ private:
     int featureUpdateCounter = 0;
     int featureUpdateInterval = 1;
     
-    // Feature extraction backend
-#ifdef HAVE_ESSENTIA
-    FeatureExtractionBackend currentBackend = FeatureExtractionBackend::PYTHON_LIBROSA;
-    std::unique_ptr<EssentiaFeatureExtractor> essentiaExtractor;
-#else
-    FeatureExtractionBackend currentBackend = FeatureExtractionBackend::PYTHON_LIBROSA;
-#endif
     
-    // Feature extractor for backend switching
-    std::unique_ptr<FeatureExtractor> featureExtractor;
+    // Feature extractor using new architecture
+    std::unique_ptr<FeatureExtractorBase> featureExtractorBase;
     
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SpectrumAnalyzer)
 };
