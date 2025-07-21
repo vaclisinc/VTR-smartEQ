@@ -1,7 +1,9 @@
 #include "PythonFeatureExtractor.h"
+#include "PortablePythonInit.h"
 #include <Python.h>
 #include <iostream>
 #include <sstream>
+#include <string>
 
 PythonFeatureExtractor::PythonFeatureExtractor()
     : pythonInitialized_(false)
@@ -33,6 +35,13 @@ bool PythonFeatureExtractor::initialize()
 bool PythonFeatureExtractor::initializePython()
 {
     std::cout << "PythonFeatureExtractor: Starting Python initialization..." << std::endl;
+    
+    // Initialize portable Python environment first
+    if (!PortablePythonInit::initializePortablePython())
+    {
+        std::cerr << "Failed to initialize portable Python environment" << std::endl;
+        return false;
+    }
     
     // Initialize Python interpreter with thread support
     if (!Py_IsInitialized())
@@ -411,6 +420,52 @@ std::vector<float> PythonFeatureExtractor::convertPythonToVector(PyObject* pyLis
     }
     
     return result;
+}
+
+std::string PythonFeatureExtractor::getDiagnosticInfo() const
+{
+    std::stringstream info;
+    info << "Feature Extractor: " << getImplementationName() << "\n";
+    info << "Status: " << (pythonInitialized_ ? "Initialized" : "Not Initialized") << "\n";
+    
+    if (pythonInitialized_)
+    {
+        PyGILState_STATE gstate = PyGILState_Ensure();
+        
+        // Get Python version
+        const char* version = Py_GetVersion();
+        info << "Python Version: " << (version ? version : "Unknown") << "\n";
+        
+        // Get Python executable path
+        PyObject* sys = PyImport_ImportModule("sys");
+        if (sys)
+        {
+            PyObject* executable = PyObject_GetAttrString(sys, "executable");
+            if (executable && PyUnicode_Check(executable))
+            {
+                const char* exe_path = PyUnicode_AsUTF8(executable);
+                info << "Python Executable: " << (exe_path ? exe_path : "Unknown") << "\n";
+            }
+            Py_XDECREF(executable);
+            Py_DECREF(sys);
+        }
+        
+        // Check if using bundled or system Python
+        std::string pythonPath = PortablePythonInit::getPortablePythonPath();
+        if (!pythonPath.empty())
+        {
+            info << "Using Bundled Python: YES\n";
+            info << "Bundle Path: " << pythonPath << "\n";
+        }
+        else
+        {
+            info << "Using Bundled Python: NO (System Python)\n";
+        }
+        
+        PyGILState_Release(gstate);
+    }
+    
+    return info.str();
 }
 
 float PythonFeatureExtractor::convertPythonToFloat(PyObject* pyFloat)

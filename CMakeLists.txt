@@ -88,10 +88,14 @@ target_sources(VTR-smartEQ
         Source/LevelMeter.h
         Source/VTR/VTRNetwork.cpp
         Source/VTR/VTRNetwork.h
-        Source/VTR/FeatureExtractor.cpp
-        Source/VTR/FeatureExtractor.h
         Source/VTR/PythonFeatureExtractor.cpp
         Source/VTR/PythonFeatureExtractor.h
+        Source/VTR/FeatureExtractorBase.cpp
+        Source/VTR/FeatureExtractorBase.h
+        Source/VTR/ProcessFeatureExtractor.cpp
+        Source/VTR/ProcessFeatureExtractor.h
+        Source/VTR/PythonProcessManager.cpp
+        Source/VTR/PythonProcessManager.h
 )
 
 # Compile definitions
@@ -138,4 +142,57 @@ target_link_libraries(VTR-smartEQ
         juce::juce_recommended_warning_flags
 )
 
+# Bundle portable Python runtime into plugin (if using embedded approach)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Resources/python_runtime")
+    message(STATUS "Found portable Python runtime, bundling into plugin")
+    
+    # For macOS, copy Resources to plugin bundle after build
+    if(APPLE)
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+                "${CMAKE_CURRENT_SOURCE_DIR}/Resources/python_runtime"
+                "$<TARGET_FILE_DIR:VTR-smartEQ>/../Resources/python_runtime"
+            COMMENT "Copying portable Python runtime to plugin bundle"
+        )
+    endif()
+else()
+    message(WARNING "Portable Python runtime not found. Plugin will depend on system Python.")
+endif()
+
+# Bundle feature extractor executables (if using external process approach)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Resources/FeatureExtractors")
+    message(STATUS "Found feature extractor executables, bundling into plugin")
+    
+    # For macOS, copy FeatureExtractors to plugin bundle after build
+    if(APPLE)
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+                "${CMAKE_CURRENT_SOURCE_DIR}/Resources/FeatureExtractors"
+                "$<TARGET_FILE_DIR:VTR-smartEQ>/../Resources/FeatureExtractors"
+            COMMENT "Copying feature extractor executables to plugin bundle"
+        )
+        
+        # Make executables executable after copying
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND chmod +x "$<TARGET_FILE_DIR:VTR-smartEQ>/../Resources/FeatureExtractors/feature_extractor_*"
+            COMMENT "Setting executable permissions on feature extractors"
+        )
+    endif()
+    
+    # For Windows
+    if(WIN32)
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+                "${CMAKE_CURRENT_SOURCE_DIR}/Resources/FeatureExtractors"
+                "$<TARGET_FILE_DIR:VTR-smartEQ>/Resources/FeatureExtractors"
+            COMMENT "Copying feature extractor executables to plugin directory"
+        )
+    endif()
+else()
+    message(STATUS "Feature extractor executables not found. Will use embedded Python if available.")
+endif()
+
+# Test for feature order verification is available in tests/test_feature_order.cpp
+# To compile it separately, you would need to set up Python include paths properly
+# For now, we rely on Python tests to verify feature order
 

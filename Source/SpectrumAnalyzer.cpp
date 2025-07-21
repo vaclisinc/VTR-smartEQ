@@ -226,6 +226,34 @@ std::vector<float> SpectrumAnalyzer::getOutputSpectrum() const
 }
 
 // VTR3 Feature extraction methods
+FeatureExtractionResult SpectrumAnalyzer::extractFeaturesWithResult(const std::vector<float>& audioData, double sampleRate)
+{
+    FeatureExtractionResult result;
+    
+    // Check if feature extractor is available
+    if (!featureExtractorBase || !featureExtractorBase->isReady())
+    {
+        result.success = false;
+        result.errorMessage = "Feature extractor not initialized or not ready";
+        result.features = std::vector<float>(TOTAL_FEATURES, 0.0f);
+        return result;
+    }
+    
+    // Try to extract features
+    result.features = featureExtractorBase->extractFeatures(audioData, sampleRate);
+    
+    // Validate the features
+    if (!areValidFeatures(result.features))
+    {
+        result.success = false;
+        result.errorMessage = "Invalid features returned (all zeros or wrong size)";
+        return result;
+    }
+    
+    result.success = true;
+    return result;
+}
+
 std::vector<float> SpectrumAnalyzer::extractFeatures(const std::vector<float>& audioData, double sampleRate)
 {
     // IMPORTANT: Features must be returned in this exact order to match VTR model training:

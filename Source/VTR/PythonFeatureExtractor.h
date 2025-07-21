@@ -1,5 +1,6 @@
 #pragma once
 
+#include "FeatureExtractorBase.h"
 #include <vector>
 #include <string>
 #include <memory>
@@ -8,17 +9,24 @@
 struct _object;
 typedef _object PyObject;
 
-class PythonFeatureExtractor
+class PythonFeatureExtractor : public FeatureExtractorBase
 {
 public:
     PythonFeatureExtractor();
-    ~PythonFeatureExtractor();
+    ~PythonFeatureExtractor() override;
     
-    bool initialize();
+    // FeatureExtractorBase interface
+    bool initialize() override;
+    std::vector<float> extractFeatures(const std::vector<float>& audioData, 
+                                      double sampleRate) override;
+    bool isReady() const override { return pythonInitialized_; }
+    const char* getImplementationName() const override { return "EmbeddedPython"; }
+    void shutdown() override { cleanup(); }
+    std::string getDiagnosticInfo() const override;
+    std::string getLastError() const override { return lastError_; }
+    
+    // Additional cleanup method
     void cleanup();
-    
-    // Extract features using Python librosa (matches original VTR model)
-    std::vector<float> extractFeatures(const std::vector<float>& audioData, double sampleRate = 44100.0);
     
     // Individual feature extraction (for compatibility)
     float extractSpectralCentroid(const std::vector<float>& audioData, double sampleRate = 44100.0);
@@ -49,4 +57,7 @@ private:
     static constexpr int N_FFT = 2048;
     static constexpr int N_MELS = 128;
     static constexpr int N_MFCC = 13;
+    
+    // Error tracking
+    mutable std::string lastError_;
 };

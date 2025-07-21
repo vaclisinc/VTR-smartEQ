@@ -80,3 +80,28 @@ JuceLibraryCode/
 *.gcov
 *.gcda
 *.gcno
+
+# Python and build artifacts
+_deps/
+portable_python/
+build_executables/
+agent/
+juce_vst3_helper
+__pycache__/
+*.pyc
+*.pyo
+
+# Test scripts (keep only committed ones)
+test_*.py
+!test_model_parameters.py
+
+# Documentation (keep README.md)
+*.md
+!README.md
+
+# Feature extractor binaries
+Resources/FeatureExtractors/
+!Resources/FeatureExtractors/.gitkeep
+
+# Logs
+*.log

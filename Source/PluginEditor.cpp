@@ -939,6 +939,8 @@ void VaclisDynamicEQAudioProcessorEditor::timerCallback()
 
 void VaclisDynamicEQAudioProcessorEditor::loadReferenceAudio()
 {
+    DBG("loadReferenceAudio called");
+    
     // Create file chooser for audio files
     fileChooser = std::make_unique<juce::FileChooser>(
         "Load Reference Audio File",
@@ -949,11 +951,14 @@ void VaclisDynamicEQAudioProcessorEditor::loadReferenceAudio()
     // Show file chooser
     auto chooserFlags = juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles;
     
+    DBG("Launching file chooser...");
     fileChooser->launchAsync(chooserFlags, [this](const juce::FileChooser& chooser)
     {
+        DBG("File chooser callback triggered");
         auto selectedFile = chooser.getResult();
         if (selectedFile != juce::File{})
         {
+            DBG("File selected: " << selectedFile.getFullPathName());
             // Update UI - always allow loading new files
             vtrStatusLabel.setText("Loading: " + selectedFile.getFileName(), juce::dontSendNotification);
             loadReferenceButton.setEnabled(false); // Temporarily disable during processing
@@ -969,6 +974,10 @@ void VaclisDynamicEQAudioProcessorEditor::loadReferenceAudio()
             juce::Timer::callAfterDelay(100, [this]() {
                 applyVTRSettingsFromProcessing();
             });
+        }
+        else
+        {
+            DBG("No file selected - file chooser cancelled");
         }
     });
 }

@@ -7,6 +7,14 @@
 
 #include "VTR/FeatureExtractorBase.h"
 
+// Result type for feature extraction
+struct FeatureExtractionResult
+{
+    bool success = false;
+    std::vector<float> features;
+    std::string errorMessage;
+};
+
 class SpectrumAnalyzer
 {
 public:
@@ -21,6 +29,7 @@ public:
     
     // VTR3 Feature extraction methods
     std::vector<float> extractFeatures(const std::vector<float>& audioData, double sampleRate);
+    FeatureExtractionResult extractFeaturesWithResult(const std::vector<float>& audioData, double sampleRate);
     std::vector<float> extractMFCC(const std::vector<float>& powerSpectrum, double sampleRate);
     float extractSpectralCentroid(const std::vector<float>& spectrum, double sampleRate);
     float extractSpectralBandwidth(const std::vector<float>& spectrum, double sampleRate);

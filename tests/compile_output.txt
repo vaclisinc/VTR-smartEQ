@@ -1,0 +1,365 @@
+In file included from test_feature_extraction_errors.cpp:1:
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from ../build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.
+In file included from ../Source/SpectrumAnalyzer.cpp:1:
+In file included from ../Source/SpectrumAnalyzer.h:3:
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from ../build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.
+In file included from ../Source/VTR/FeatureExtractorBase.cpp:2:
+In file included from ../Source/VTR/ProcessFeatureExtractor.h:4:
+In file included from ../Source/VTR/PythonProcessManager.h:3:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.
+In file included from ../Source/VTR/PythonFeatureExtractor.cpp:2:
+In file included from ../Source/VTR/PortablePythonInit.h:3:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+../Source/VTR/PythonFeatureExtractor.cpp:3:10: fatal error: 'Python.h' file not found
+    3 | #include <Python.h>
+      |          ^~~~~~~~~~
+1 warning and 1 error generated.
+In file included from ../Source/VTR/ProcessFeatureExtractor.cpp:1:
+In file included from ../Source/VTR/ProcessFeatureExtractor.h:4:
+In file included from ../Source/VTR/PythonProcessManager.h:3:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.
+In file included from ../Source/VTR/PythonProcessManager.cpp:1:
+In file included from ../Source/VTR/PythonProcessManager.h:3:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.cpp:49:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.cpp:49:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:9:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:612:1: error: expected unqualified-id
+  612 | @class NSString, Protocol;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:614:9: error: unknown type name 'NSString'
+  614 | typedef NSString * NSExceptionName NS_TYPED_EXTENSIBLE_ENUM;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:615:9: error: unknown type name 'NSString'
+  615 | typedef NSString * NSRunLoopMode NS_TYPED_EXTENSIBLE_ENUM;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:617:19: error: unknown type name 'NSString'
+  617 | FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:618:44: error: unknown type name 'NSString'
+  618 | FOUNDATION_EXPORT SEL NSSelectorFromString(NSString *aSelectorName);
+      |                                            ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:620:19: error: unknown type name 'NSString'
+  620 | FOUNDATION_EXPORT NSString *NSStringFromClass(Class aClass);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:621:53: error: unknown type name 'NSString'
+  621 | FOUNDATION_EXPORT Class _Nullable NSClassFromString(NSString *aClassName);
+      |                                                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:623:19: error: unknown type name 'NSString'
+  623 | FOUNDATION_EXPORT NSString *NSStringFromProtocol(Protocol *proto) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:624:61: error: unknown type name 'NSString'
+  624 | FOUNDATION_EXPORT Protocol * _Nullable NSProtocolFromString(NSString *namestr) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));
+      |                                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:30: error: unknown type name 'NSString'
+  628 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;
+      |                              ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:53: error: format argument not a string type
+  628 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;
+      |                              ~~~~~~~~~~~~~~~~       ^                  ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: note: expanded from macro 'NS_FORMAT_FUNCTION'
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+      |                                                        ^                    ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:31: error: unknown type name 'NSString'
+  629 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;
+      |                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:63: error: format argument not a string type
+  629 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;
+      |                               ~~~~~~~~~~~~~~~~                ^                  ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: note: expanded from macro 'NS_FORMAT_FUNCTION'
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+      |                                                        ^                    ~
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.cpp:49:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:7:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:9:1: error: expected unqualified-id
+    9 | @class NSString;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:19:63: error: unknown type name 'NSString'
+   19 | FOUNDATION_EXPORT void NSSetZoneName(NSZone * _Nullable zone, NSString *name)NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");
+      |                                                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:20:19: error: unknown type name 'NSString'
+   20 | FOUNDATION_EXPORT NSString *NSZoneName(NSZone * _Nullable zone) NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");
+      |                   ^
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.cpp:49:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:9:1: error: expected unqualified-id
+    9 | @class NSInvocation, NSMethodSignature, NSCoder, NSString, NSEnumerator;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:10:1: error: expected unqualified-id
+   10 | @class Protocol;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:16:1: error: expected unqualified-id
+   16 | @protocol NSCopying
+      | ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+1 warning and 20 errors generated.
+In file included from ../build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp:44:
+In file included from ../build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+In file included from ../build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp:111:
+../build/_deps/juce-src/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.cpp:71:13: error: expected expression
+   71 |         if (@available (macos 11.0, ios 14.0, *))
+      |             ^
+../build/_deps/juce-src/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.cpp:77:13: error: expected expression
+   77 |         if (@available (macos 11.0, ios 14.0, *))
+      |             ^
+../build/_deps/juce-src/modules/juce_audio_basics/utilities/juce_AudioWorkgroup.cpp:223:9: error: expected expression
+  223 |     if (@available (macos 11.0, ios 14.0, *))
+      |         ^
+1 warning and 3 errors generated.
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp:50:
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from ../build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp:50:
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from ../build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:9:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:612:1: error: expected unqualified-id
+  612 | @class NSString, Protocol;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:614:9: error: unknown type name 'NSString'
+  614 | typedef NSString * NSExceptionName NS_TYPED_EXTENSIBLE_ENUM;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:615:9: error: unknown type name 'NSString'
+  615 | typedef NSString * NSRunLoopMode NS_TYPED_EXTENSIBLE_ENUM;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:617:19: error: unknown type name 'NSString'
+  617 | FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:618:44: error: unknown type name 'NSString'
+  618 | FOUNDATION_EXPORT SEL NSSelectorFromString(NSString *aSelectorName);
+      |                                            ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:620:19: error: unknown type name 'NSString'
+  620 | FOUNDATION_EXPORT NSString *NSStringFromClass(Class aClass);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:621:53: error: unknown type name 'NSString'
+  621 | FOUNDATION_EXPORT Class _Nullable NSClassFromString(NSString *aClassName);
+      |                                                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:623:19: error: unknown type name 'NSString'
+  623 | FOUNDATION_EXPORT NSString *NSStringFromProtocol(Protocol *proto) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:624:61: error: unknown type name 'NSString'
+  624 | FOUNDATION_EXPORT Protocol * _Nullable NSProtocolFromString(NSString *namestr) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));
+      |                                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:30: error: unknown type name 'NSString'
+  628 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;
+      |                              ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:53: error: format argument not a string type
+  628 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;
+      |                              ~~~~~~~~~~~~~~~~       ^                  ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: note: expanded from macro 'NS_FORMAT_FUNCTION'
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+      |                                                        ^                    ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:31: error: unknown type name 'NSString'
+  629 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;
+      |                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:63: error: format argument not a string type
+  629 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;
+      |                               ~~~~~~~~~~~~~~~~                ^                  ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: note: expanded from macro 'NS_FORMAT_FUNCTION'
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+      |                                                        ^                    ~
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp:50:
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from ../build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:7:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:9:1: error: expected unqualified-id
+    9 | @class NSString;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:19:63: error: unknown type name 'NSString'
+   19 | FOUNDATION_EXPORT void NSSetZoneName(NSZone * _Nullable zone, NSString *name)NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");
+      |                                                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:20:19: error: unknown type name 'NSString'
+   20 | FOUNDATION_EXPORT NSString *NSZoneName(NSZone * _Nullable zone) NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");
+      |                   ^
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp:50:
+In file included from ../build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68:
+In file included from ../build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:9:1: error: expected unqualified-id
+    9 | @class NSInvocation, NSMethodSignature, NSCoder, NSString, NSEnumerator;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:10:1: error: expected unqualified-id
+   10 | @class Protocol;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:16:1: error: expected unqualified-id
+   16 | @protocol NSCopying
+      | ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+1 warning and 20 errors generated.
+In file included from ../build/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp:44:
+In file included from ../build/_deps/juce-src/modules/juce_dsp/juce_dsp.h:67:
+In file included from ../build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.h:66:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.cpp:54:
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.h:64:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.cpp:54:
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.h:64:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:9:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:612:1: error: expected unqualified-id
+  612 | @class NSString, Protocol;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:614:9: error: unknown type name 'NSString'
+  614 | typedef NSString * NSExceptionName NS_TYPED_EXTENSIBLE_ENUM;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:615:9: error: unknown type name 'NSString'
+  615 | typedef NSString * NSRunLoopMode NS_TYPED_EXTENSIBLE_ENUM;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:617:19: error: unknown type name 'NSString'
+  617 | FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:618:44: error: unknown type name 'NSString'
+  618 | FOUNDATION_EXPORT SEL NSSelectorFromString(NSString *aSelectorName);
+      |                                            ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:620:19: error: unknown type name 'NSString'
+  620 | FOUNDATION_EXPORT NSString *NSStringFromClass(Class aClass);
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:621:53: error: unknown type name 'NSString'
+  621 | FOUNDATION_EXPORT Class _Nullable NSClassFromString(NSString *aClassName);
+      |                                                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:623:19: error: unknown type name 'NSString'
+  623 | FOUNDATION_EXPORT NSString *NSStringFromProtocol(Protocol *proto) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));
+      |                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:624:61: error: unknown type name 'NSString'
+  624 | FOUNDATION_EXPORT Protocol * _Nullable NSProtocolFromString(NSString *namestr) API_AVAILABLE(macos(10.5), ios(2.0), watchos(2.0), tvos(9.0));
+      |                                                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:30: error: unknown type name 'NSString'
+  628 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;
+      |                              ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:628:53: error: format argument not a string type
+  628 | FOUNDATION_EXPORT void NSLog(NSString *format, ...) NS_FORMAT_FUNCTION(1,2) NS_NO_TAIL_CALL;
+      |                              ~~~~~~~~~~~~~~~~       ^                  ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: note: expanded from macro 'NS_FORMAT_FUNCTION'
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+      |                                                        ^                    ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:31: error: unknown type name 'NSString'
+  629 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;
+      |                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:629:63: error: format argument not a string type
+  629 | FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args) NS_FORMAT_FUNCTION(1,0) NS_NO_TAIL_CALL;
+      |                               ~~~~~~~~~~~~~~~~                ^                  ~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:94:49: note: expanded from macro 'NS_FORMAT_FUNCTION'
+   94 |         #define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+      |                                                        ^                    ~
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.cpp:54:
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.h:64:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:7:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:9:1: error: expected unqualified-id
+    9 | @class NSString;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:19:63: error: unknown type name 'NSString'
+   19 | FOUNDATION_EXPORT void NSSetZoneName(NSZone * _Nullable zone, NSString *name)NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");
+      |                                                               ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSZone.h:20:19: error: unknown type name 'NSString'
+   20 | FOUNDATION_EXPORT NSString *NSZoneName(NSZone * _Nullable zone) NS_SWIFT_UNAVAILABLE("Zone-based memory management is unavailable");
+      |                   ^
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.cpp:54:
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.h:64:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:208:
+In file included from ../build/_deps/juce-src/modules/juce_core/native/juce_BasicNativeHeaders.h:60:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/Foundation.h:11:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:5:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:9:1: error: expected unqualified-id
+    9 | @class NSInvocation, NSMethodSignature, NSCoder, NSString, NSEnumerator;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:10:1: error: expected unqualified-id
+   10 | @class Protocol;
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSObject.h:16:1: error: expected unqualified-id
+   16 | @protocol NSCopying
+      | ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+1 warning and 20 errors generated.
+In file included from ../build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp:44:
+In file included from ../build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.h:65:
+In file included from ../build/_deps/juce-src/modules/juce_events/juce_events.h:64:
+In file included from ../build/_deps/juce-src/modules/juce_core/juce_core.h:77:
+../build/_deps/juce-src/modules/juce_core/system/juce_TargetPlatform.h:150:6: warning: "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build," [-W#warnings]
+  150 |     #warning "Neither NDEBUG or DEBUG has been defined - you should set one of these to make it clear whether this is a release build,"
+      |      ^
+1 warning generated.

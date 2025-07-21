@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <memory>
+#include <juce_core/juce_core.h>
 
 class VTRNetwork
 {
@@ -12,14 +13,19 @@ public:
     
     // Load model from JSON files
     bool loadModel(const std::string& modelWeightsPath, const std::string& scalerParamsPath);
+    bool loadModel(const juce::File& modelWeightsFile, const juce::File& scalerParamsFile);
     
     // Inference
     std::vector<float> predict(const std::vector<float>& features);
+    std::vector<float> predictWithValidation(const std::vector<float>& features);
     
     // Model information
     bool isModelLoaded() const;
     int getInputDimensions() const;
     int getOutputDimensions() const;
+    
+    // Testing helpers
+    std::vector<float> normalizeFeatures(const std::vector<float>& features);
     
 private:
     // StandardScaler for feature normalization

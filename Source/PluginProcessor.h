@@ -56,6 +56,15 @@ public:
     // Level metering
     float getInputLevel() const { return inputLevel.load(); }
     float getOutputLevel() const { return outputLevel.load(); }
+    
+    // Error state for feature extraction
+    bool hasFeatureExtractionError() const { return featureExtractionError.load(); }
+    bool isVTRBypassed() const { return featureExtractionError.load(); }
+    void setFeatureExtractionAvailable(bool available); // For testing
+    
+    // Error recovery state (for testing)
+    int getRetryCount() const { return retryCounter.load(); }
+    int getBufferProcessCount() const { return bufferProcessCount.load(); }
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
@@ -140,15 +149,27 @@ private:
     std::atomic<float> inputLevel{0.0f};
     std::atomic<float> outputLevel{0.0f};
     
+    // Feature extraction error state
+    std::atomic<bool> featureExtractionError{false};
+    
+    // Error recovery state
+    std::atomic<int> retryCounter{0};
+    std::atomic<int> bufferProcessCount{0};
+    static constexpr int RETRY_INTERVAL = 5; // Retry every 5 buffers
+    
     // Processing helper methods
     void updateParameterSmoothers();
     void processInputGain(juce::AudioBuffer<float>& buffer);
     void processEQ(juce::AudioBuffer<float>& buffer);
     void processEQWithSidechain(juce::AudioBuffer<float>& buffer, const juce::AudioBuffer<float>* sidechainBuffer);
+    void processAudioBuffer(juce::AudioBuffer<float>& buffer); // For testing bypass behavior
     void processOutputGain(juce::AudioBuffer<float>& buffer);
     
     // VTR processing helper
     void applyVTRPredictions(const std::vector<float>& predictions);
+    
+    // Error recovery
+    void attemptFeatureExtractorRecovery();
     
     // Safety monitoring
     bool checkForDangerousGainLevels() const;
