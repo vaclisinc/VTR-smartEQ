@@ -80,3 +80,23 @@ JuceLibraryCode/
 *.gcov
 *.gcda
 *.gcno
+# Build artifacts and dependencies
+_deps/
+portable_python/
+build_executables/
+VTR-smartEQ_artefacts/
+CMakeFiles/
+juce_vst3_helper
+
+# Test files
+test_*.py
+tests/test_*.json
+tests/debug_*.py
+tests/analyze_*.py
+tests/compare_*.py
+
+# Temporary files
+*.pyc
+__pycache__/
+.DS_Store
+EOF < /dev/null

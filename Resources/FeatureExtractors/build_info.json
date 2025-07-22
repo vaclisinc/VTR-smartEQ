@@ -1,0 +1,8 @@
+{
+    "platform": "macos",
+    "architecture": "arm64",
+    "build_date": "2025-07-18 03:07:25 UTC",
+    "file_size": " 68M",
+    "python_version": "3.13.5",
+    "executable": "feature_extractor_macos_arm64"
+}
