@@ -790,24 +790,8 @@ void VaclisDynamicEQAudioProcessor::processReferenceAudioFile(const juce::File& 
                 // Extract features using SpectrumAnalyzer
                 juce::Logger::writeToLog("VTR: Starting feature extraction...");
                 
-                // Log current backend
-                auto backend = processor_->spectrumAnalyzer.getFeatureExtractionBackend();
-                juce::String backendName = "Unknown";
-                switch (backend)
-                {
-                    case SpectrumAnalyzer::FeatureExtractionBackend::JUCE_BASED:
-                        backendName = "JUCE";
-                        break;
-                    case SpectrumAnalyzer::FeatureExtractionBackend::PYTHON_LIBROSA:
-                        backendName = "Python Librosa";
-                        break;
-                    case SpectrumAnalyzer::FeatureExtractionBackend::LIBXTRACT_BASED:
-                        backendName = "LibXtract";
-                        break;
-                    default:
-                        break;
-                }
-                juce::Logger::writeToLog("VTR: Using backend: " + backendName);
+                // Using Python librosa backend for feature extraction
+                juce::Logger::writeToLog("VTR: Using backend: Python Librosa");
                 
                 auto features = processor_->spectrumAnalyzer.extractFeatures(audioData, sampleRate);
                 juce::Logger::writeToLog("VTR: Feature extraction complete, got " + juce::String(features.size()) + " features");

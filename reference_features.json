@@ -1,0 +1,12 @@
+{
+  "test_cases": {
+    "440hz_sine": {
+      "frequency": 440.0,
+      "duration": 1.0,
+      "amplitude": 0.5,
+      "sample_rate": 44100,
+      "features": [
+        448.33749926171004,
+        85.48013348365025,
+        457.14742726293105,
+        

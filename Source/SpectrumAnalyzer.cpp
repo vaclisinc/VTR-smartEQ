@@ -23,16 +23,18 @@ SpectrumAnalyzer::SpectrumAnalyzer()
     latestFeatures.resize(TOTAL_FEATURES, 0.0f);
     featureUpdateInterval = static_cast<int>(UPDATE_RATE_HZ / featureUpdateRateHz);
     
-    // Initialize Essentia feature extractor
-#ifdef HAVE_ESSENTIA
-    essentiaExtractor = std::make_unique<EssentiaFeatureExtractor>();
-#endif
-    
-    // Initialize feature extractor 
+    // Initialize feature extractor with Python backend
     featureExtractor = std::make_unique<FeatureExtractor>();
+    featureExtractor->initialize(44100.0, FFT_SIZE);
     
-    // Initialize with JUCE backend first for immediate availability
-    featureExtractor->initialize(44100.0, FFT_SIZE, FeatureExtractor::Backend::JUCE_BASED);
+    // Pre-initialize Python on main thread to avoid crashes in background threads
+    // This ensures Python is ready before any audio processing happens
+    if (featureExtractor)
+    {
+        // Trigger Python initialization by extracting features from dummy data
+        std::vector<float> dummyData(1024, 0.0f);
+        featureExtractor->extractFeatures(dummyData);
+    }
 }
 
 void SpectrumAnalyzer::prepare(double sampleRateToUse, int samplesPerBlock)
@@ -55,30 +57,10 @@ void SpectrumAnalyzer::prepare(double sampleRateToUse, int samplesPerBlock)
     fifoIndex = 0;
     nextFFTBlockReady = false;
     
-    // Prepare Essentia feature extractor
-#ifdef HAVE_ESSENTIA
-    if (essentiaExtractor)
-    {
-        essentiaExtractor->prepare(sampleRateToUse);
-    }
-#endif
-    
     // Initialize feature extractor with current sample rate
     if (featureExtractor)
     {
-        FeatureExtractor::Backend backend = FeatureExtractor::Backend::JUCE_BASED;
-        
-        if (currentBackend == FeatureExtractionBackend::LIBXTRACT_BASED)
-        {
-            backend = FeatureExtractor::Backend::LIBXTRACT_BASED;
-        }
-        else if (currentBackend == FeatureExtractionBackend::PYTHON_LIBROSA)
-        {
-            backend = FeatureExtractor::Backend::PYTHON_LIBROSA;
-            std::cout << "SpectrumAnalyzer: Requesting Python backend initialization..." << std::endl;
-        }
-        
-        featureExtractor->initialize(sampleRateToUse, FFT_SIZE, backend);
+        featureExtractor->initialize(sampleRateToUse, FFT_SIZE);
     }
 }
 
@@ -246,21 +228,13 @@ std::vector<float> SpectrumAnalyzer::getOutputSpectrum() const
 // VTR3 Feature extraction methods
 std::vector<float> SpectrumAnalyzer::extractFeatures(const std::vector<float>& audioData, double sampleRate)
 {
-    // Use the FeatureExtractor which supports Python backend
+    juce::ignoreUnused(sampleRate);
+    
+    // Use the FeatureExtractor which uses Python librosa backend
     if (featureExtractor)
     {
-        std::cout << "SpectrumAnalyzer: Using FeatureExtractor backend" << std::endl;
-        juce::Logger::writeToLog("SpectrumAnalyzer: Using FeatureExtractor (with Python support)");
         return featureExtractor->extractFeatures(audioData);
     }
-    
-    // Use Essentia-based feature extraction if available
-#ifdef HAVE_ESSENTIA
-    if (currentBackend == FeatureExtractionBackend::ESSENTIA_BASED && essentiaExtractor)
-    {
-        return essentiaExtractor->extractFeatures(audioData, sampleRate);
-    }
-#endif
     
     // Fall back to JUCE-based implementation
     std::vector<float> features(TOTAL_FEATURES);
@@ -318,17 +292,7 @@ std::vector<float> SpectrumAnalyzer::extractFeatures(const std::vector<float>& a
         allSpectralRolloffs.push_back(rolloff);
         
         // Extract MFCC for this frame
-        std::vector<float> mfccFrame;
-        if (currentBackend == FeatureExtractionBackend::LIBXTRACT_BASED && featureExtractor)
-        {
-            // Use LibXtract approach via FeatureExtractor
-            mfccFrame = featureExtractor->extractMFCC(frame, NUM_MFCC_COEFFS);
-        }
-        else
-        {
-            // Use traditional approach with power spectrum
-            mfccFrame = extractMFCC(powerSpectrum, sampleRate);
-        }
+        std::vector<float> mfccFrame = extractMFCC(powerSpectrum, sampleRate);
         allMFCCFrames.push_back(mfccFrame);
     }
     
@@ -388,26 +352,8 @@ std::vector<float> SpectrumAnalyzer::extractFeatures(const std::vector<float>& a
 
 std::vector<float> SpectrumAnalyzer::extractMFCC(const std::vector<float>& powerSpectrum, double sampleRate)
 {
-    // Use LibXtract backend if selected
-    if (currentBackend == FeatureExtractionBackend::LIBXTRACT_BASED && featureExtractor)
-    {
-        // Convert power spectrum to audio data (approximation for compatibility)
-        std::vector<float> audioData(powerSpectrum.size() * 2);
-        for (size_t i = 0; i < powerSpectrum.size(); ++i) {
-            audioData[i] = std::sqrt(powerSpectrum[i]); // Convert power to magnitude
-        }
-        return featureExtractor->extractMFCC(audioData, NUM_MFCC_COEFFS);
-    }
-    
-#ifdef HAVE_ESSENTIA
-    // Use Essentia backend if selected and available
-    if (currentBackend == FeatureExtractionBackend::ESSENTIA_BASED && essentiaExtractor)
-    {
-        return essentiaExtractor->extractMFCC(powerSpectrum, sampleRate);
-    }
-#endif
-    
-    // Default to JUCE-based implementation
+    // This method is kept for compatibility but actual extraction
+    // should use the FeatureExtractor which uses Python backend
     // Compute mel filterbank energies
     std::vector<float> melEnergies = computeMelFilterbank(powerSpectrum, sampleRate);
     
@@ -733,40 +679,4 @@ void SpectrumAnalyzer::setFeatureUpdateRate(float rateHz)
     featureUpdateInterval = std::max(1, featureUpdateInterval); // At least every FFT
 }
 
-void SpectrumAnalyzer::setFeatureExtractionBackend(FeatureExtractionBackend backend)
-{
-    currentBackend = backend;
-    
-    // Update feature extractor backend
-    if (featureExtractor)
-    {
-        FeatureExtractor::Backend extractorBackend = FeatureExtractor::Backend::JUCE_BASED;
-        
-        if (backend == FeatureExtractionBackend::LIBXTRACT_BASED)
-        {
-            extractorBackend = FeatureExtractor::Backend::LIBXTRACT_BASED;
-        }
-        else if (backend == FeatureExtractionBackend::PYTHON_LIBROSA)
-        {
-            extractorBackend = FeatureExtractor::Backend::PYTHON_LIBROSA;
-        }
-        
-        featureExtractor->setBackend(extractorBackend);
-    }
-    
-#ifdef HAVE_ESSENTIA
-    // Initialize Essentia extractor if switching to Essentia backend
-    if (backend == FeatureExtractionBackend::ESSENTIA_BASED && !essentiaExtractor)
-    {
-        essentiaExtractor = std::make_unique<EssentiaFeatureExtractor>();
-        essentiaExtractor->prepare(sampleRate);
-    }
-#else
-    // Force JUCE backend if Essentia not available and not LibXtract
-    if (backend == FeatureExtractionBackend::ESSENTIA_BASED)
-    {
-        currentBackend = FeatureExtractionBackend::JUCE_BASED;
-    }
-    juce::ignoreUnused(backend);
-#endif
-}
+// Backend selection removed - always uses Python librosa backend

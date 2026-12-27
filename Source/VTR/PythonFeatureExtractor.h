@@ -36,6 +36,7 @@ private:
     float convertPythonToFloat(PyObject* pyFloat);
     
     bool pythonInitialized_;
+    void* gilState_;              // Saved Python thread state for proper cleanup
     PyObject* pModule_;           // Python module
     PyObject* pExtractFeatures_;  // extract_features function
     PyObject* pExtractCentroid_;  // extract_spectral_centroid function

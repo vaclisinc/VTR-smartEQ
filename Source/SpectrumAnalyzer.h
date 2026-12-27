@@ -5,10 +5,6 @@
 #include <array>
 #include <atomic>
 
-#ifdef HAVE_ESSENTIA
-#include "VTR/EssentiaFeatureExtractor.h"
-#endif
-
 #include "VTR/FeatureExtractor.h"
 
 class SpectrumAnalyzer
@@ -55,17 +51,6 @@ public:
     static constexpr double FMIN = 0.0;          // librosa default
     static constexpr double FMAX = 22050.0;      // librosa default (sr/2)
     
-    // Feature extraction backend selection
-    enum class FeatureExtractionBackend
-    {
-        JUCE_BASED,
-        ESSENTIA_BASED,
-        LIBXTRACT_BASED,
-        PYTHON_LIBROSA
-    };
-    
-    void setFeatureExtractionBackend(FeatureExtractionBackend backend);
-    FeatureExtractionBackend getFeatureExtractionBackend() const { return currentBackend; }
     
 private:
     void performFFT(const juce::AudioBuffer<float>& buffer, std::vector<float>& spectrumData);
@@ -109,15 +94,7 @@ private:
     int featureUpdateCounter = 0;
     int featureUpdateInterval = 1;
     
-    // Feature extraction backend
-#ifdef HAVE_ESSENTIA
-    FeatureExtractionBackend currentBackend = FeatureExtractionBackend::PYTHON_LIBROSA;
-    std::unique_ptr<EssentiaFeatureExtractor> essentiaExtractor;
-#else
-    FeatureExtractionBackend currentBackend = FeatureExtractionBackend::PYTHON_LIBROSA;
-#endif
-    
-    // Feature extractor for backend switching
+    // Feature extractor (Python librosa backend)
     std::unique_ptr<FeatureExtractor> featureExtractor;
     
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SpectrumAnalyzer)

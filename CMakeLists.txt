@@ -24,30 +24,6 @@ add_subdirectory(third-party/chowdsp_utils)
 # Find Python for embedded Python support
 find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 
-# Add libxtract
-set(LIBXTRACT_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third-party/libxtract/src")
-file(GLOB LIBXTRACT_SOURCES 
-    "${LIBXTRACT_SRC_DIR}/*.c"
-    "${LIBXTRACT_SRC_DIR}/ooura/*.c"
-    "${LIBXTRACT_SRC_DIR}/dywapitchtrack/*.c"
-)
-# Exclude c-ringbuf due to compilation issues (not needed for basic features)
-add_library(libxtract STATIC ${LIBXTRACT_SOURCES})
-target_include_directories(libxtract PUBLIC 
-    "${CMAKE_CURRENT_SOURCE_DIR}/third-party/libxtract/include"
-)
-target_compile_options(libxtract PRIVATE -O3 -fPIC)
-if(APPLE)
-    target_compile_definitions(libxtract PRIVATE MACOS)
-    target_link_libraries(libxtract PRIVATE "-framework Accelerate")
-endif()
-
-# Fix compilation issues with missing headers
-target_compile_definitions(libxtract PRIVATE _GNU_SOURCE)
-if(UNIX)
-    target_compile_definitions(libxtract PRIVATE _POSIX_C_SOURCE=200809L)
-endif()
-
 # Plugin configuration
 juce_add_plugin(VTR-smartEQ
     COMPANY_NAME "vaclis."
@@ -57,7 +33,7 @@ juce_add_plugin(VTR-smartEQ
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     COPY_PLUGIN_AFTER_BUILD TRUE
-    PLUGIN_MANUFACTURER_CODE Vacl
+    PLUGIN_MANUFACTURER_CODE Vaclis
     PLUGIN_CODE VsEQ
     FORMATS AU VST3
     PRODUCT_NAME "VTR-smartEQ"
@@ -90,7 +66,7 @@ target_sources(VTR-smartEQ
         Source/VTR/VTRNetwork.h
         Source/VTR/FeatureExtractor.cpp
         Source/VTR/FeatureExtractor.h
-        Source/VTR/PythonFeatureExtractor.cpp
+        Source/VTR/PythonFeatureExtractor_portable.cpp
         Source/VTR/PythonFeatureExtractor.h
 )
 
@@ -129,13 +105,95 @@ target_link_libraries(VTR-smartEQ
         chowdsp_filters
         chowdsp_eq
         chowdsp_compressor
-        chowdsp_visualizers
-        libxtract
+        chowdsp_visualizers        
         Python3::Python
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags
 )
+
+# Copy portable Python runtime to plugin bundle
+
+if(EXISTS "${CMAKE_SOURCE_DIR}/Resources/python_runtime")
+    if(APPLE)
+        # For macOS, copy to Resources folder in the bundle
+        set(PYTHON_DEST_VST3 "${CMAKE_BINARY_DIR}/VTR-smartEQ_artefacts/VST3/VTR-smartEQ.vst3/Contents/Resources/python_runtime")
+        set(PYTHON_DEST_AU "${CMAKE_BINARY_DIR}/VTR-smartEQ_artefacts/AU/VTR-smartEQ.component/Contents/Resources/python_runtime")
+        
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E remove_directory "${PYTHON_DEST_VST3}"
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_SOURCE_DIR}/Resources/python_runtime"
+            "${PYTHON_DEST_VST3}"
+            COMMENT "Copying portable Python to VST3 bundle..."
+        )
+        
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E remove_directory "${PYTHON_DEST_AU}"  
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_SOURCE_DIR}/Resources/python_runtime"
+            "${PYTHON_DEST_AU}"
+            COMMENT "Copying portable Python to AU bundle..."
+        )
+    elseif(WIN32)
+        # For Windows, copy next to the plugin
+        set(PYTHON_DEST "${CMAKE_BINARY_DIR}/VTR-smartEQ_artefacts/VST3/python_runtime")
+        
+        add_custom_command(TARGET VTR-smartEQ POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_SOURCE_DIR}/Resources/python_runtime"
+            "${PYTHON_DEST}"
+            COMMENT "Copying portable Python to VST3 directory..."
+        )
+    endif()
+endif()
+
+# Testing support
+enable_testing()
+
+# Add Google Test
+FetchContent_Declare(
+  googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG        v1.14.0
+  GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(googletest)
+
+# Test executable
+add_executable(VTRTests
+    tests/PythonFeatureExtractorTest.cpp
+    tests/PythonInitializationSafetyTest.cpp
+    tests/AudioProcessingThreadSafetyTest.cpp
+    tests/FeatureExtractionComparisonTest.cpp
+    tests/FeatureExtractionReferenceTest.cpp
+    tests/FeatureExtractionAccuracyTest.cpp
+    tests/ExactFeatureMatchingTest.cpp
+    tests/PythonExtractionVerificationTest.cpp
+    Source/VTR/PythonFeatureExtractor_portable.cpp
+    Source/VTR/FeatureExtractor.cpp
+    Source/SpectrumAnalyzer.cpp
+)
+
+target_include_directories(VTRTests PRIVATE 
+    Source
+    ${Python3_INCLUDE_DIRS}
+)
+
+target_link_libraries(VTRTests
+    PRIVATE
+        gtest_main
+        Python3::Python
+        juce::juce_core
+        juce::juce_audio_basics
+        juce::juce_dsp
+        juce::juce_graphics
+        juce::juce_gui_basics
+        chowdsp_filters
+)
+
+# Add test to CTest
+add_test(NAME VTRTests COMMAND VTRTests)
 
 

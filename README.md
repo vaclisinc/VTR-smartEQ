@@ -7,15 +7,16 @@ An dynamic EQ plugin integrating AI-powered Tone Replication model ([VTR](https:
 ## Features
 
 - **5-Band Dynamic EQ**: SUB, LOW, MID, HIGH-MID, HIGH frequency bands with multiple filter types
-- **AI-Powered VTR**: Automatic EQ matching based on reference audio analysis
-- **Real-time Visualization**: Spectrum analyzer and frequency response display
+- **AI-Powered VTR**: Automatic EQ matching based on reference audio analysis using embedded Python + librosa
+- **Real-time Visualization**: Spectrum analyzer and frequency response display  
 - **Plugin Formats**: VST3, AU (Audio Unit)
+- **Zero Dependencies**: Fully self-contained with embedded Python runtime and ML libraries (librosa, numpy, scipy, sklearn)
 
 ## System Requirements
 
 - **OS**: macOS 10.13+ (Intel/Apple Silicon)
 - **DAW**: Any VST3 or AU compatible host
-- **Python**: 3.8+ (for VTR feature extraction)
+- **No additional dependencies**: Python runtime and ML libraries are embedded in the plugin
 
 ## Installation
 
@@ -29,6 +30,16 @@ An dynamic EQ plugin integrating AI-powered Tone Replication model ([VTR](https:
 If you get a "malicious software" warning on macOS, you can solve by:
 1. **System Preferences**: System Preferences → Security & Privacy → Allow the blocked plugin  
 2. **Terminal command**: `sudo xattr -rd com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/VTR-smartEQ.vst3` / `sudo xattr -rd com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/VTR-smartEQ.component`
+
+## Technical Details
+
+**Embedded Python Runtime**: VTR-smartEQ includes a complete Python 3.9 runtime with machine learning libraries (librosa, numpy, scipy, sklearn) embedded directly in the plugin bundle. This means:
+- ✅ **No Python installation required** on the user's system
+- ✅ **No dependency conflicts** with user's Python environment
+- ✅ **Consistent behavior** across all systems 
+- ✅ **Portable and self-contained** plugin that works everywhere
+
+The feature extraction uses librosa to compute 17-dimensional audio feature vectors (spectral centroid, bandwidth, rolloff, 13 MFCCs, RMS energy) that feed into the VTR neural network for automatic EQ parameter prediction.
 
 
 ## Usage Instructions

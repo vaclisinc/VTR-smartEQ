@@ -1,0 +1,59 @@
+name: Audio Unit Validation
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-au:
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+      with:
+        submodules: recursive
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: |
+        brew install ninja
+        pip install numpy librosa scipy
+    
+    - name: Configure CMake
+      run: cmake -B build -G Ninja
+    
+    - name: Build
+      run: ninja -C build
+    
+    - name: Install Audio Unit
+      run: |
+        mkdir -p ~/Library/Audio/Plug-Ins/Components/
+        cp -R build/VTR-smartEQ_artefacts/AU/VTR-smartEQ.component ~/Library/Audio/Plug-Ins/Components/
+    
+    - name: Copy Python Runtime
+      run: |
+        AU_PYTHON="$HOME/Library/Audio/Plug-Ins/Components/VTR-smartEQ.component/Contents/Resources/python_runtime/lib/python3.9"
+        mkdir -p "$AU_PYTHON"
+        bash scripts/copy_python_stdlib.sh "$AU_PYTHON"
+    
+    - name: Run AU Validation
+      run: |
+        # Make script executable
+        chmod +x scripts/validate_au.sh
+        # Run validation
+        bash scripts/validate_au.sh
+    
+    - name: Upload validation logs
+      if: failure()
+      uses: actions/upload-artifact@v3
+      with:
+        name: validation-logs
+        path: |
+          *.log
+          /tmp/auval-*

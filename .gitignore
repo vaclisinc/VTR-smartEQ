@@ -37,6 +37,7 @@ cmake_install.cmake
 Makefile
 *.cmake
 !CMakeLists.txt
+_deps/
 
 # macOS
 .DS_Store
@@ -80,3 +81,45 @@ JuceLibraryCode/
 *.gcov
 *.gcda
 *.gcno
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+*.egg
+.pytest_cache/
+.coverage
+.tox/
+.env
+.venv
+venv/
+ENV/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Model files
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pt
+*.pth
+
+# Audio files (uncomment if you don't want to track them)
+# *.wav
+# *.mp3
+# *.flac
+# *.aiff
+
+# VST3 Helper
+juce_vst3_helper
+
+# Resources directory (if it's generated)
+Resources/
+
+# Portable Python
+portable_python/
